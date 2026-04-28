@@ -1,0 +1,59 @@
+# # Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+/dist
+/build
+/.parcel-cache
+
+# Client & server node_modules (if separate)
+client/node_modules/
+server/node_modules/
+
+# Env and secrets
+.env
+.env.*
+.env.local
+
+# Python (ml-service)
+venv/
+.env/
+.venv/
+__pycache__/
+*.py[cod]
+*.pkl
+*.h5
+*.pt
+*.model
+.ipynb_checkpoints/
+
+# ML artifacts / large model files (ignore or track with LFS)
+ml-service/trained_models/
+ml-service/training/output/
+*.ckpt
+
+# Logs and databases
+*.log
+logs/
+*.sqlite3
+*.db
+
+# Build / coverage
+coverage/
+pytest_cache/
+*.egg-info/
+dist/
+
+# Docker
+docker-compose.override.yml
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Misc
+*.swp
+*.tmp

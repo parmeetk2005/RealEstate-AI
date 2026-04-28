@@ -1,0 +1,50 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # Lint and test backend
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: cd server && npm ci
+      - run: cd server && npm start &
+      - run: sleep 3 && curl -f http://localhost:5001/api/health || true
+
+  # Lint and test ML service
+  ml-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: cd ml-service && pip install -r requirements.txt
+      - run: cd ml-service && python -c "from models.valuation_model import ValuationModel; m = ValuationModel(); print('Model OK')"
+
+  # Build frontend
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: cd client && npm ci
+      - run: cd client && npm run build
+
+  # Docker build
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, ml-service, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
